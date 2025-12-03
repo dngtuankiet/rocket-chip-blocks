@@ -18,6 +18,12 @@ class SPIPortIO(c: SPIParamsBase) extends SPIBundle(c) {
   val cs = Vec(c.csWidth, Output(Bool()))
 }
 
+class SPIPortIOSingle(c: SPIParamsBase) extends SPIBundle(c) {
+  val sck = Output(Bool())
+  val dq = Vec(1, new SPIDataIO)
+  val cs = Vec(c.csWidth, Output(Bool()))
+}
+
 trait HasSPIProtocol {
   val proto = Bits(SPIProtocol.width.W)
 }
